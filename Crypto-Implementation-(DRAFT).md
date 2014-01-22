@@ -61,15 +61,17 @@ One-way hashing of user passwords is the **strict standard** to abide by if you 
 
 During initial account setup where both the *website password* and *service password* are obtained by the application:
 
-1. **Encrypt Password B.** The *website password* is first used to generate a *hashed master key* for encrypting the user's *service password*.
+1. **Encrypt Website Password.** The *website password* is first used to generate a *hashed master key* for encrypting the user's *service password*. The application may optionally encrypt the resultant service password ciphertext using its own site-wide secret key to add a layer of encryption if deemed appropriate.
 
-2. **Hash Password A.** Next, the application proceeds to securely hash the user's *website password* **one-way**.
+2. **Hash Service Password.** Next, the application proceeds to securely hash the user's *website password* **one-way**.
 
-3. **Encrypt Hash of Password A.** Finally, the application uses a site-wide secret key to then encrypt the hashed website password.
+3. **Encrypt Hash of Service Password.** Finally, the application uses a site-wide secret key to then encrypt the hashed website password.
 
-4. **Decrypt/Verify Hash of Password A.** Upon login, the application decrypts and verifies the hash against the user-supplied *website password*.
+4. **Decrypt/Verify Hash of Service Password.** Upon login, the application decrypts and verifies the hash against the user-supplied *website password*.
 
-5. **Decrypt Password B.** If hash has been verified, use the user-supplied *website password* to attempt decryption of their *service password*.
+5. **Decrypt Website Password.** If hash has been verified, the user-supplied *website password* is used to decrypt their *service password*.
+
+**Summary:** In a database theft scenario, this approach seeks to leave the attacker with only the *encrypted* website password hash and the encrypted service password. Should the application server also be compromised, thereby obtaining the site-wide secret key may), 
 
 ### Temporary Password Storage
 Application security is a balancing act when it comes to determining how much security to implement in exchange for how many convenient features to give up, and vice versa. Depending on what resources are available to your application, you might consider the following scenario:
