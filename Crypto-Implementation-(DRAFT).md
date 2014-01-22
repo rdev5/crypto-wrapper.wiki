@@ -11,7 +11,7 @@ Many times developers avoid crypto altogether because they've been admonished ti
 3. Garner feedback and actively maintain methodologies and procedures outlined in this document
 
 ## Application
-Version 1.0 - The methodologies outlined in this version apply to the encryption and decryption of text strings containing sensitive information (i.e. passwords, messages, etc) where the application or application server is both the origin and intended recipient of encrypted strings and a site-wide secret key is used.
+Version 1.0 - The methodologies outlined in this version apply to the encryption and decryption of text strings containing sensitive information (i.e. passwords, messages, etc) where the application or application server is both the origin and intended recipient of encrypted strings and a site-wide secret key is used. This approach should be considered as a first step toward improving your password storage scheme, and not its final destination.
 
 ## Parameters
 * **Plaintext** - A string containing sensitive information you wish to encrypt
@@ -50,6 +50,46 @@ The following procedure for ciphering assumes the use of **AES-128-CBC**.
 
 * **Data swapping.** Message authentication may not be useful to your application in cases where the database record it is stored in has been swapped with another record by an attacker. In this case, the MAC then should also cover additional information specific to the record being requested.
 
+## Methodologies
+Enhancing the security of user data can be achieved by taking a step back to evaluate your application's password requirements. 
+
+### Using Two Passwords
+One-way hashing of user passwords is the **strict standard** to abide by if you must store them for authentication purposes. Not storing passwords to begin with is even better. However, in the real world that we live in, with really unique use cases from one application to the next, it is not always possible to resort to one-way hashing for one reason or another due to business logic or some other requirement. That said, consider the following:
+
+* You have a web application which users login to and a third party service users can access via your web application.
+* The user specifies a *website password* which is different from their *service password*.
+
+During initial account setup where both the *website password* and *service password* are obtained by the application:
+
+1. **Encrypt Password B.** The *website password* is first used to generate a *hashed master key* for encrypting the user's *service password*.
+
+2. **Hash Password A.** Next, the application proceeds to securely hash the user's *website password*.
+
+3. **Encrypt Hash of Password A.** Finally, the application uses a site-wide secret key to then encrypt the hashed website password.
+
+4. **Decrypt/Verify Hash of Password A.** Upon login, the application decrypts and verifies the hash against the user-supplied *website password*.
+
+5. **Decrypt Password B.** If hash has been verified, use the user-supplied *website password* to attempt decryption of their *service password*.
+
+### Temporary Password Storage
+Application security is a balancing act when it comes to determining how much security to implement in exchange for how many convenient features to give up, and vice versa. Depending on what resources are available to your application, you might consider the following scenario:
+
+* You want to use one-way hashing to securely store and verify user passwords.
+* You have access to RAM, Couchbase, or some other temporary storage location available away from your database.
+* You may not have the option of requiring two distinct user passwords in your application.
+
+One possible implementation might look like this:
+
+1. **Hash User Password.** User password is hashed one-way during account setup and cannot be decrypted.
+
+2. **Verify Password Hash.** Upon login, the application verifies the hash against the user-supplied *website password*.
+
+3. **Encrypt User Password.** If hash has been verified, the application uses a site-wide secret key to encrypt the user-supplied *website password*.
+
+4. **Store Encrypted Password Temporarily.** The application then stores the encrypted password to a remote storage location temporarily and ensures its prompt removal upon logout or timeout.
+
+5. **Decrypt Password.** Upon request, the application retrieves and decrypts the password on behalf of the user as required.
+
 ## References
 * [Semantic security - Wikipedia](http://en.wikipedia.org/wiki/Semantic_security)
 * [Bcrypt as a KDF - StackExchange](http://security.stackexchange.com/a/10985)
@@ -62,3 +102,4 @@ The following procedure for ciphering assumes the use of **AES-128-CBC**.
 ## Mentions
 * kmc
 * woggle
+* mm_freak_
