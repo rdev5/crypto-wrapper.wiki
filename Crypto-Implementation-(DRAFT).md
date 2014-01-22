@@ -37,7 +37,18 @@ The following procedure for ciphering assumes the use of **AES-128-CBC**.
 
 5. **Generate message authentication code.** Proceed to generate a message authentication code (or MAC for short) for the *ciphertext* from Step 4 using the *key for generating the MAC* from Step 3. One method for doing this is to use **Hash-based Message Authentication Code (HMAC)**.
 
-6. **Store ciphertext with its message authentication code.**
+6. **Store the ciphertext with its message authentication code.** You will likely need to store the uniquely generated *Initialization Vector* from Step 3 with the ciphertext as this will also be required for decryption.
+
+#### Things to consider when ciphering
+* **Storing secret keys.** Both generated keys from Step 2 are considered to be *secret* and are required in the decryption process. As such, they should be stored appropriately.
+
+* **Always verify ciphertext.** To mitigate data tampering, *ciphertext* should NOT be decrypted if its message authentication code doesn't check out. Discard it.
+
+* **Authenticated encryption modes.** Other block cipher modes (i.e. OCB, GCM) provide both encryption and message authentication and require only a single key to implement.
+
+* **System-wide secret key.** KDFs are used to "convert" a passphrase into something more secure. If you are using a system-wide secret key that is already in hash form (via KDF), there is no need to derive a new master key from it. Just use the one you already have.
+
+* **Data swapping.** Message authentication may not be useful in cases where the database record it is stored in has been swapped with another record. In this case, the MAC then should also cover additional information specific to the record being requested.
 
 ## References
 * [Semantic security - Wikipedia](http://en.wikipedia.org/wiki/Semantic_security)
@@ -47,3 +58,7 @@ The following procedure for ciphering assumes the use of **AES-128-CBC**.
 * [Key derivation function - Wikipedia](http://en.wikipedia.org/wiki/Key_derivation_function)
 * [Message authentication code - Wikipedia](http://en.wikipedia.org/wiki/Message_authentication_code)
 * [Oracle machine - Wikipedia](http://en.wikipedia.org/wiki/Oracle_machine)
+
+## Mentions
+* kmc
+* woggle
