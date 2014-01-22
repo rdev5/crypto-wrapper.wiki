@@ -14,7 +14,8 @@ Many times developers avoid crypto altogether because they've been admonished ti
 Version 1.0 - The methodologies outlined in this version apply to the encryption and decryption of text strings containing sensitive information (i.e. passwords, messages, etc).
 
 ## Parameters
-* **Passphrase** - Your master key
+* **Plaintext** - A string containing sensitive information you wish to encrypt
+* **Passphrase** - Your master key for encryption and decryption
 * **Key Derivation Function (KDF)** - Master key hashing used to mitigate weak passphrases
 * **Salt** - A non-secret KDF parameter used to mitigate dictionary attacks on a *secret key*
 * **Initialization Vector (IV)** - A one-time use cryptographically strong random value used to begin a cipher
@@ -30,13 +31,13 @@ The following procedure for ciphering assumes the use of **AES-128-CBC**.
 
 2. **Generate keys for ciphering and MAC.** Deriving two (2) separate keys using your *hashed master key* from Step 1 is recommended before ciphering and creating a message authentication code. One method for doing this is to use **HKDF-Expand** as running KDF multiple times is not recommend for performance reasons. Alternatively, if your KDF has a configurable output size (like Scrypt), you may opt to extract the first half of your *hashed master key* as the key for ciphering and extract the second half for generating the MAC.
 
-3. **Generate a unique Initialization Vector.** A new Initialization Vector (or IV for short) must be generated each time you run a cipher, even if you are encrypting the same message twice. Under no circumstances should a cipher re-use an IV in order to achieve *semantic security*.
+3. **Generate a unique Initialization Vector.** A new Initialization Vector (or IV for short) must be generated each time you run a cipher, even if you are encrypting the same message twice. To achieve *semantic security*, under no circumstances should a cipher re-use an IV.
 
-4. **Generate ciphertext.** Proceed to encrypting your plaintext using the *key for ciphering* from Step 2 and the *Initialization Vector* from Step 3. This will produce your *ciphertext*.
+4. **Generate ciphertext.** Encrypt your plaintext using the *key for ciphering* from Step 2 and the *Initialization Vector* from Step 3. This will produce your *ciphertext*.
 
 5. **Generate message authentication code.** Proceed to generate a message authentication code (or MAC for short) for the *ciphertext* from Step 4 using the *key for generating the MAC* from Step 3. One method for doing this is to use **Hash-based Message Authentication Code (HMAC)**.
 
-6. **Store ciphertext and message authentication code.**
+6. **Store ciphertext with its message authentication code.**
 
 ## References
 * [Semantic security - Wikipedia](http://en.wikipedia.org/wiki/Semantic_security)
