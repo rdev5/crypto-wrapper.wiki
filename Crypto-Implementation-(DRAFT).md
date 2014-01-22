@@ -19,7 +19,7 @@ Only the following algorithms are being considered for use by this document at t
 ### Salting, Hashing and Key Derivation
 * Scrypt (recommended)
 * Bcrypt
-* Password Based KDF (PBKDF2)
+* Password-Based Key Derivation Function 2 (PBKDF2)
 
 ### Ciphering
 * AES-128-CBC
