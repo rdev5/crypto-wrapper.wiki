@@ -51,9 +51,10 @@ The following procedure for ciphering assumes the use of **AES-128-CBC**.
 * **Data swapping.** Message authentication may not be useful to your application in cases where the database record it is stored in has been swapped with another record by an attacker. In this case, the MAC then should also cover additional information specific to the record being requested.
 
 ## Methodologies
-Enhancing the security of user data can be achieved by taking a step back to evaluate your application's password requirements. 
+> **Important.** If you're in a hurry to apply these methods, don't be. The construction of this document is the result of hours of research, testing, and sustained criticism. Don't shortchange yourself by skimming over sections like [Parameters](#parameters) and [Procedures](#procedures) that must be kept in view as you read this section.
 
 ### Password Encryption for 3<sup>rd</sup> Party Services
+
 One-way hashing of user passwords is the **strict standard** to abide by if you must store them for authentication purposes. Not storing passwords to begin with is even better. However, in the real world that we live in, with really unique use cases from one application to the next, it is not always possible to resort to one-way hashing for one reason or another due to business logic or some other requirement. That said, consider the following:
 
 * You have a web application which users login to and a third party service users can access via your web application.
