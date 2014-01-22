@@ -53,7 +53,7 @@ The following procedure for ciphering assumes the use of **AES-128-CBC**.
 ## Methodologies
 Enhancing the security of user data can be achieved by taking a step back to evaluate your application's password requirements. 
 
-### User Master Key
+### Password Encryption for 3<sup>rd</sup> Party Services
 One-way hashing of user passwords is the **strict standard** to abide by if you must store them for authentication purposes. Not storing passwords to begin with is even better. However, in the real world that we live in, with really unique use cases from one application to the next, it is not always possible to resort to one-way hashing for one reason or another due to business logic or some other requirement. That said, consider the following:
 
 * You have a web application which users login to and a third party service users can access via your web application.
@@ -73,7 +73,7 @@ During initial account setup where both the *website password* and *service pass
 
 **Summary:** In a database theft scenario, this approach seeks to leave the attacker with only the *encrypted* website password hash and the encrypted service password. Should the application server also be compromised, thereby obtaining the site-wide secret key may), 
 
-### Temporary Password Storage
+### Temporary Storage of "Same Password" Applications
 Application security is a balancing act when it comes to determining how much security to implement in exchange for how many convenient features to give up, and vice versa. Depending on what resources are available to your application, you might consider the following scenario:
 
 * You want to use one-way hashing to securely store and verify user passwords.
@@ -102,7 +102,7 @@ One possible implementation might look like this:
 * [Oracle machine - Wikipedia](http://en.wikipedia.org/wiki/Oracle_machine)
 
 ## Mentions
-* **kmc.** Guidance through articulation of overall encryption process, and requirements
-* **woggle.** Data integrity and theft concerns, data swapping, use of message authentication
-* **mm_freak_.** Concept of User Master Key for protecting third party service passwords
-* **alexbobp.** Editorial and emphasis on design constraints regarding encryption of third party service passwords
+* **kmc.** Guidance through articulation of overall encryption process, and requirements.
+* **woggle.** Data integrity and theft concerns, data swapping, use of message authentication.
+* **mm_freak_.** Concept of User Master Key for protecting third party service passwords.
+* **alexbobp.** Editorial and emphasis on design constraints regarding encryption of third party service passwords.
