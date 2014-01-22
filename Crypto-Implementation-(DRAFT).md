@@ -48,7 +48,7 @@ The following procedure for ciphering assumes the use of **AES-128-CBC**.
 
 * **System-wide secret key.** KDFs are used to "convert" a passphrase into something more secure. If you are using a system-wide secret key that is already in hash form (via KDF), there is no need to derive a new master key from it. Just use the one you already have.
 
-* **Data swapping.** Message authentication may not be useful in cases where the database record it is stored in has been swapped with another record. In this case, the MAC then should also cover additional information specific to the record being requested.
+* **Data swapping.** Message authentication may not be useful to your application in cases where the database record it is stored in has been swapped with another record by an attacker. In this case, the MAC then should also cover additional information specific to the record being requested.
 
 ## References
 * [Semantic security - Wikipedia](http://en.wikipedia.org/wiki/Semantic_security)
