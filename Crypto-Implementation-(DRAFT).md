@@ -13,15 +13,36 @@ Many times developers avoid crypto altogether because they've been admonished ti
 ## Application
 Version 1.0 - The methodologies outlined in this version apply to the encryption and decryption of text strings containing sensitive information (i.e. passwords, messages, etc).
 
-## Requirements
-1. **Key Derivation Function (KDF)** - Derives one or more *secret keys* from a passphrase you supply
-2. **Salt** - A non-secret KDF parameter used to mitigate dictionary attacks on a *secret key*
-3. **Initialization Vector (IV)** - A one-time use cryptographically strong random value used to begin a cipher
-4. **Message Authentication Code (MAC)** - A signature used to manually verify the integrity and origin of a ciphertext
+## Parameters
+* **Passphrase** - Your master key
+* **Key Derivation Function (KDF)** - Master key hashing used to mitigate weak passphrases
+* **Salt** - A non-secret KDF parameter used to mitigate dictionary attacks on a *secret key*
+* **Initialization Vector (IV)** - A one-time use cryptographically strong random value used to begin a cipher
+* **Message Authentication Code (MAC)** - A checksum used to manually verify the integrity and origin of a ciphertext
+
+## Procedures
+Developers work in various languages and are sometimes providentially hindered from using libraries for one reason or another. The following provides some general guidelines for implementing crypto properly should you be left to writing a library on your own.
+
+### Ciphering (Encryption)
+The following procedure for ciphering assumes the use of **AES-128-CBC**.
+
+1. **Generate a hashed master key.** Use a Key Derivation Function to derive the hashed value of your master key. Some KDFs (such as the variable length [Scrypt](https://github.com/barrysteyn/node-scrypt#kdf) or fixed length [Bcrypt](https://github.com/ncb000gt/node.bcrypt.js/#api)) will generate a *salt* for you during hashing. Otherwise, you will need to provide one.
+
+2. **Generate keys for ciphering and MAC.** Deriving two (2) separate keys using your *hashed master key* from Step 1 is recommended before ciphering and creating a message authentication code. One method for doing this is to use **HKDF-Expand** as running KDF multiple times is not recommend for performance reasons. Alternatively, if your KDF has a configurable output size (like Scrypt), you may opt to extract the first half of your *hashed master key* as the key for ciphering and extract the second half for generating the MAC.
+
+3. **Generate a unique Initialization Vector.** A new Initialization Vector (or IV for short) must be generated each time you run a cipher, even if you are encrypting the same message twice. Under no circumstances should a cipher re-use an IV in order to achieve *semantic security*.
+
+4. **Generate ciphertext.** Proceed to encrypting your plaintext using the *key for ciphering* from Step 2 and the *Initialization Vector* from Step 3. This will produce your *ciphertext*.
+
+5. **Generate message authentication code.** Proceed to generate a message authentication code (or MAC for short) for the *ciphertext* from Step 4 using the *key for generating the MAC* from Step 3. One method for doing this is to use **Hash-based Message Authentication Code (HMAC)**.
+
+6. **Store ciphertext and message authentication code.**
 
 ## References
-1. [Understanding the use of IVs - StackExchange](http://crypto.stackexchange.com/a/735)
-2. [Initialization vector - Wikipedia](http://en.wikipedia.org/wiki/Initialization_vector)
-3. [Key derivation function - Wikipedia](http://en.wikipedia.org/wiki/Key_derivation_function)
-4. [Message authentication code - Wikipedia](http://en.wikipedia.org/wiki/Message_authentication_code)
-5. [Oracle machine - Wikipedia](http://en.wikipedia.org/wiki/Oracle_machine)
+* [Semantic security - Wikipedia](http://en.wikipedia.org/wiki/Semantic_security)
+* [Bcrypt as a KDF - StackExchange](http://security.stackexchange.com/a/10985)
+* [Understanding the use of IVs - StackExchange](http://crypto.stackexchange.com/a/735)
+* [Initialization vector - Wikipedia](http://en.wikipedia.org/wiki/Initialization_vector)
+* [Key derivation function - Wikipedia](http://en.wikipedia.org/wiki/Key_derivation_function)
+* [Message authentication code - Wikipedia](http://en.wikipedia.org/wiki/Message_authentication_code)
+* [Oracle machine - Wikipedia](http://en.wikipedia.org/wiki/Oracle_machine)
