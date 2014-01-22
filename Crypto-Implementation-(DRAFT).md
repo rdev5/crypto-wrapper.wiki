@@ -14,7 +14,7 @@ Many times developers avoid crypto altogether because they've been admonished ti
 3. Garner feedback and actively maintain methodologies and procedures outlined in this document
 
 ## Application
-Version 1.0 - The methodologies outlined in this version apply to the encryption and decryption of text strings containing sensitive information (i.e. passwords, messages, etc) where the application or application server is both the origin and intended recipient of encrypted strings and a site-wide secret key is used. This approach should be considered as a first step toward improving your password storage scheme, and not its final destination.
+**Version 1.0 -** The methodologies outlined in this version apply to the encryption and decryption of text strings containing sensitive information (i.e. passwords, messages, etc) where the application or application server is both the origin and intended recipient of encrypted strings and a site-wide secret key is used. This approach should be considered as a first step toward improving your password storage scheme, and not its final destination.
 
 ## Algorithms
 Only the following algorithms are being considered for use by this document at this time:
