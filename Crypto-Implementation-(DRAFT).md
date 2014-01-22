@@ -53,7 +53,7 @@ The following procedure for ciphering assumes the use of **AES-128-CBC**.
 ## Methodologies
 Enhancing the security of user data can be achieved by taking a step back to evaluate your application's password requirements. 
 
-### Using Two Passwords
+### User Master Key
 One-way hashing of user passwords is the **strict standard** to abide by if you must store them for authentication purposes. Not storing passwords to begin with is even better. However, in the real world that we live in, with really unique use cases from one application to the next, it is not always possible to resort to one-way hashing for one reason or another due to business logic or some other requirement. That said, consider the following:
 
 * You have a web application which users login to and a third party service users can access via your web application.
