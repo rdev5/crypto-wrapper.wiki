@@ -13,6 +13,17 @@ Many times developers avoid crypto altogether because they've been admonished ti
 ## Application
 Version 1.0 - The methodologies outlined in this version apply to the encryption and decryption of text strings containing sensitive information (i.e. passwords, messages, etc) where the application or application server is both the origin and intended recipient of encrypted strings and a site-wide secret key is used. This approach should be considered as a first step toward improving your password storage scheme, and not its final destination.
 
+## Algorithms
+Only the following algorithms are being considered for use by this document at this time:
+
+### Salting, Hashing and Key Derivation
+* Scrypt (recommended)
+* Bcrypt
+* Password Based KDF (PBKDF2)
+
+### Ciphering
+* AES-128-CBC
+
 ## Parameters
 * **Plaintext** - A string containing sensitive information you wish to encrypt
 * **Passphrase** - Your master key for encryption and decryption
