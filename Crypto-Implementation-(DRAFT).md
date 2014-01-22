@@ -11,7 +11,7 @@ Many times developers avoid crypto altogether because they've been admonished ti
 3. Garner feedback and actively maintain methodologies and procedures outlined in this document
 
 ## Application
-Version 1.0 - The methodologies outlined in this version apply to the encryption and decryption of text strings containing sensitive information (i.e. passwords, messages, etc).
+Version 1.0 - The methodologies outlined in this version apply to the encryption and decryption of text strings containing sensitive information (i.e. passwords, messages, etc) where the application or application server is both the origin and intended recipient of encrypted strings and a site-wide secret key is used.
 
 ## Parameters
 * **Plaintext** - A string containing sensitive information you wish to encrypt
