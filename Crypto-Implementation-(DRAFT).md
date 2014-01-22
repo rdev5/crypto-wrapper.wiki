@@ -102,7 +102,7 @@ One possible implementation might look like this:
 * [Oracle machine - Wikipedia](http://en.wikipedia.org/wiki/Oracle_machine)
 
 ## Mentions
-* kmc
-* woggle
-* mm_freak_
-* alexbobp
+* **kmc.** Guidance through articulation of overall encryption process, and requirements
+* **woggle.** Data integrity and theft concerns, data swapping, use of message authentication
+* **mm_freak_.** Concept of User Master Key for protecting third party service passwords
+* **alexbobp.** Editorial and emphasis on design constraints regarding encryption of third party service passwords
