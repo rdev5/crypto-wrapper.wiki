@@ -63,7 +63,7 @@ During initial account setup where both the *website password* and *service pass
 
 1. **Encrypt Password B.** The *website password* is first used to generate a *hashed master key* for encrypting the user's *service password*.
 
-2. **Hash Password A.** Next, the application proceeds to securely hash the user's *website password*.
+2. **Hash Password A.** Next, the application proceeds to securely hash the user's *website password* **one-way**.
 
 3. **Encrypt Hash of Password A.** Finally, the application uses a site-wide secret key to then encrypt the hashed website password.
 
