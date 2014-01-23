@@ -27,7 +27,7 @@ Only the following algorithms are being considered for use by this document at t
 ### Ciphering
 * AES-128-CBC
 
-## Parameters
+## Parameters (Definitions)
 * **Plaintext** - A string containing sensitive information you wish to encrypt
 * **Passphrase** - Your master key for encryption and decryption
 * **Key Derivation Function (KDF)** - Master key hashing used to mitigate weak passphrases
