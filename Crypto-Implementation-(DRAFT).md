@@ -108,6 +108,7 @@ One possible implementation might look like this:
 5. **Decrypt Password.** Upon request, the application retrieves and decrypts the password on behalf of the user as required.
 
 ## References
+* [Generating a strong unique Initialization Vector - StackExchange](http://crypto.stackexchange.com/a/3093)
 * [Semantic security - Wikipedia](http://en.wikipedia.org/wiki/Semantic_security)
 * [Bcrypt as a KDF - StackExchange](http://security.stackexchange.com/a/10985)
 * [Understanding the use of IVs - StackExchange](http://crypto.stackexchange.com/a/735)
