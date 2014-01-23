@@ -119,5 +119,5 @@ One possible implementation might look like this:
 ## Mentions
 * **kmc.** Guidance through articulation of overall encryption process, and requirements.
 * **woggle.** Data integrity and theft concerns, data swapping, use of message authentication.
-* **mm_freak_.** Concept of User Master Key for protecting third party service passwords.
+* **mm_freak_.** Concept of Password Encryption for 3rd Party Services for protecting passwords.
 * **alexbobp.** Editorial and emphasis on design constraints regarding encryption of third party service passwords.
