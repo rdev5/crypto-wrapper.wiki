@@ -108,6 +108,7 @@ One possible implementation might look like this:
 5. **Decrypt Password.** Upon request, the application retrieves and decrypts the password on behalf of the user as required.
 
 ## References
+* [Application Security FAQ - OWASP](https://www.owasp.org/index.php/OWASP_Application_Security_FAQ)
 * [Generating a strong unique Initialization Vector - StackExchange](http://crypto.stackexchange.com/a/3093)
 * [Semantic security - Wikipedia](http://en.wikipedia.org/wiki/Semantic_security)
 * [Bcrypt as a KDF - StackExchange](http://security.stackexchange.com/a/10985)
