@@ -92,7 +92,7 @@ During initial account setup where both the *website password* and *service pass
 Application security is a balancing act when it comes to determining how much security to implement in exchange for how many convenient features to give up, and vice versa. Depending on what resources are available to your application, you might consider the following scenario:
 
 * You want to use one-way hashing to securely store and verify user passwords.
-* You have access to RAM, Couchbase, or some other temporary storage location available away from your database.
+* You have access to RAM, Couchbase, or some other temporary storage location available.
 * You may not have the option of requiring two distinct user passwords in your application.
 
 One possible implementation might look like this:
@@ -103,7 +103,7 @@ One possible implementation might look like this:
 
 3. **Encrypt User Password.** If hash has been verified, the application uses a site-wide secret key to encrypt the user-supplied *website password*.
 
-4. **Store Encrypted Password Temporarily.** The application then stores the encrypted password to a remote storage location temporarily and ensures its prompt removal upon logout or timeout.
+4. **Store Encrypted Password Temporarily.** The application then *temporarily* stores the encrypted password but *must* ensure its prompt removal upon logout or timeout.
 
 5. **Decrypt Password.** Upon request, the application retrieves and decrypts the password on behalf of the user as required.
 
