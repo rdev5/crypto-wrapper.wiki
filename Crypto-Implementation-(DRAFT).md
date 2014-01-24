@@ -1,7 +1,7 @@
 **Version 1.0** (January 22, 2014)
 
 ## Preface
-**Important.** If you're in a hurry to apply these methods, don't be. The construction of this document is the result of hours of research, testing, and sustained criticism. Don't shortchange yourself by skimming over sections like [Parameters](https://github.com/rdev5/crypto-wrapper/wiki/Crypto-Implementation-%28DRAFT%29#parameters), [Procedures](https://github.com/rdev5/crypto-wrapper/wiki/Crypto-Implementation-%28DRAFT%29#procedures) and *especially* [References](https://github.com/rdev5/crypto-wrapper/wiki/Crypto-Implementation-%28DRAFT%29#wiki-references) that must be kept in view as you read these sections.
+**Important.** If you're in a hurry to apply these methods, don't be. The construction of this document is the result of hours of research, testing, and endured scrutiny of the agonizing kind. So don't shortchange yourself by skimming over sections like [Parameters](https://github.com/rdev5/crypto-wrapper/wiki/Crypto-Implementation-%28DRAFT%29#parameters), [Procedures](https://github.com/rdev5/crypto-wrapper/wiki/Crypto-Implementation-%28DRAFT%29#procedures) and *especially* [References](https://github.com/rdev5/crypto-wrapper/wiki/Crypto-Implementation-%28DRAFT%29#wiki-references) that must be kept in view as you read these sections.
 
 ## Purpose
 The purpose of this project is to stay up to date on the latest best practices in cryptography while streamlining implementation by providing developers with quick references and code examples.
