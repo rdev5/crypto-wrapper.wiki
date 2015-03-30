@@ -108,6 +108,8 @@ One possible implementation might look like this:
 5. **Decrypt Password.** Upon request, the application retrieves and decrypts the password on behalf of the user as required.
 
 ## References
+* [Cryptography Engineering - Schneier on Security] (https://www.schneier.com/books/cryptography_engineering/)
+* [A Padding Oracle Example - SkullSecurity] (https://blog.skullsecurity.org/2013/a-padding-oracle-example)
 * [How should you store a password that needs to be retrieved as plaintext? - StackExchange](http://security.stackexchange.com/a/24146)
 * [Application Security FAQ - OWASP](https://www.owasp.org/index.php/OWASP_Application_Security_FAQ)
 * [Generating a strong unique Initialization Vector - StackExchange](http://crypto.stackexchange.com/a/3093)
