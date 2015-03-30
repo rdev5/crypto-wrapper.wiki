@@ -65,7 +65,6 @@ The following procedure for ciphering assumes the use of **AES-128-CBC**.
 * **Data swapping.** Message authentication may not be useful to your application in cases where the database record it is stored in has been swapped with another record by an attacker. In this case, the MAC then should also cover additional information specific to the record being requested.
 
 ## Methodologies
-> **Reminder.** If you're in a hurry to apply these methods, don't be. The construction of this document is the result of hours of research, testing, and sustained criticism. Don't shortchange yourself by skimming over sections like [Parameters](https://github.com/rdev5/crypto-wrapper/wiki/Crypto-Implementation-%28DRAFT%29#parameters), [Procedures](https://github.com/rdev5/crypto-wrapper/wiki/Crypto-Implementation-%28DRAFT%29#procedures) and *especially* [References](https://github.com/rdev5/crypto-wrapper/wiki/Crypto-Implementation-%28DRAFT%29#wiki-references) that must be kept in view as you read this section (i.e. you still need to make sure your password hashing is being salted and iterated, and if possible, memory-hard).
 
 ### Password Encryption for 3<sup>rd</sup> Party Services
 
